@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Retro"
+  short_description: "Analyze Before/After redesigns (Figma/PNG), Phase 4 captures, and time-windowed chat refinements to refine elvtd and project DESIGN.md."
+policy:
+  allow_implicit_invocation: false
