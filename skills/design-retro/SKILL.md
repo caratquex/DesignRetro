@@ -12,7 +12,7 @@ Accept any combination of:
 
 - **Visual Redesigns**: Before (auto-discover `.design-review/iter-N/` captures + `iter-1..N` history when present, or manual PNG/URL/code) + After (Figma URL/frame checked cache-first via `.design-agent/figma-cache/`, or exported PNG + Dev Mode specs) + critique notes.
 - **Chat & Refinement History**: a time window (e.g., `"today 13:00–16:00"`, `"last 3 hours"`) or specific thread/session, defaulted to the current project via [`SESSION-HARVEST.md`](SESSION-HARVEST.md).
-- **Paired Target (`elvtd`)**: locate canonical `elvtd` dynamically (preferring a git-tracked `skills/elvtd/` repository over installed copies in `~/.agents/skills/elvtd/` or `~/.claude/skills/elvtd/`, or using a user-supplied path), plus the active project's `DESIGN.md`, token files, and check scripts.
+- **Paired Target (`elvtd`)**: locate the canonical git-tracked `skills/elvtd/` repo first by checking `~/.agents/.skill-lock.json` (`source` repo name) and scanning sibling/parent workspace folders (1–2 levels) before falling back to `~/.agents/skills/elvtd/`. If only an installed copy is found, warn explicitly in the proposal header so edits are not overwritten by future skill updates. Also inspect the active project's `DESIGN.md`, token files, and check scripts.
 
 ## Steps
 
@@ -41,14 +41,14 @@ Accept any combination of:
    Read [`RULE-CRAFT.md`](RULE-CRAFT.md). Before proposing any new prose rule:
    - Check if `elvtd` **already stated the rule** and it was ignored — diagnose why (vague, buried, negation-only, contradictory, or missing project check) instead of restating it.
    - Check whether a craft or a11y miss happened because Phase 4 skipped or underused **`impeccable`** or **`web-design-guidelines`** — route to a `phases/04-review.md` delegation fix rather than duplicating their rules inside `elvtd`.
-   Route every finding to its single exact destination: **Target Web Project** (mechanical CSS/token/DOM checks), **`elvtd/SKILL.md`**, **`elvtd/CRITIC_PROMPT.md`** (under its 3 hard guardrails), **`elvtd/UI_DESIGN_SYSTEM.md`**, **`elvtd/phases/01–06*.md`**, **Project `DESIGN.md`**, **Information Access**, or **`elvtd` Pruning / Refactor**.
+   Route every finding to its single exact destination: **Target Web Project** (mechanical CSS/token/DOM checks), **`elvtd/SKILL.md`**, **`elvtd/CRITIC_PROMPT.md`** (under its 3 hard guardrails), **`elvtd/UI_DESIGN_SYSTEM.md`**, **`elvtd/phases/01–06*.md`**, **Project `DESIGN.md`**, **Information Access**, or **`elvtd` Pruning / Refactor**. **Mandatory invariant:** every **`Critic Blind Spot`** must include a visual-only check in `elvtd/CRITIC_PROMPT.md` (plus any mechanical check or upstream rule)—never route a Critic Blind Spot exclusively to `phases/04-review.md`.
 
 5. **Propose Candidates (Human-in-the-Loop Batch Gate)**
-   Present a concise **3-Lens Delta Summary** followed by one numbered **impact-ranked candidate list** showing for each candidate:
+   Keep the whole proposal tight (~200–350 words before diffs). Present a 3-bullet **3-Lens Delta Summary** followed by one numbered **impact-ranked candidate list** showing:
    - **Title & Tag** (`Lacking` | `Redundant` | `Better Approach` | `Critic Blind Spot` | `Early-Phase Miss` | `Hygiene`)
    - **Evidence** (`[Viewport/Region]` Before -> After and/or `[timestamp | source]` refinement)
-   - **Scope & Destination** (`Global elvtd` | `Project DESIGN.md` | `Project Check` -> exact file & section)
-   - **Proposed Change** (exact edit/deletion diff crafted per [`RULE-CRAFT.md`](RULE-CRAFT.md))
+   - **Scope & Destination** (`Global elvtd` | `Project DESIGN.md` | `Project Check` -> exact file & line/section; warn if targeting an installed copy)
+   - **Proposed Diff** (`Current:` -> `Proposed:`, keeping each net prose addition `<= 25` words and folding into existing bullets for zero net new bullets in `SKILL.md` / `CRITIC_PROMPT.md` per [`RULE-CRAFT.md`](RULE-CRAFT.md))
    Wait for single-message approval (e.g., `accept 1, 2, 4; tweak 3; drop 5`). Keep every target file untouched until approved.
 
 6. **Merge Approved Candidates, Verify Sync & Optionally Archive**

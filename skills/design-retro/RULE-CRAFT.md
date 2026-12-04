@@ -10,7 +10,7 @@ Route each reusable finding to its single matching layer:
 | --- | --- | --- |
 | Mechanical CSS/token/a11y/overflow violations (`off-palette hex`, `wrong spacing unit`, `horizontal overflow`, `missing alt/focus`) | **Target Web Project** (`tokens`, Tailwind `@theme`, Stylelint/ESLint, Playwright DOM audit) | Keep `skills/elvtd/` pure Markdown with zero scripts or npm dependencies |
 | Universal generative defaults (layout, rhythm, visual-fit, copy, restraint across all projects) | **`elvtd/SKILL.md`** (`Shared System Defaults`) | Keep compact; merge or replace existing bullets rather than stacking |
-| **Critic Blind Spot** (visible flaw the user fixed manually that Phase 4's blind critic missed or scored `>= 9.0`) | **`elvtd/CRITIC_PROMPT.md`** | Must obey all 3 hard guardrails in Section 2 |
+| **Critic Blind Spot** (visible flaw the user fixed manually that Phase 4's blind critic missed or scored `>= 9.0`) | **`elvtd/CRITIC_PROMPT.md`** *(mandatory)* + optional mechanical check / `SKILL.md` rule | Must obey Section 2 guardrails; never route exclusively to `phases/04-review.md` |
 | Concrete spacing (`4px`/`8px`), type scales, tracking/leading ratios, CSS tokens, Figma variables | **`elvtd/UI_DESIGN_SYSTEM.md`** | Reference recipes and numeric tables |
 | Phase workflow bugs, missed `impeccable`/`web-design-guidelines` handoffs, or **Early-Phase Misses** promoted from `3+` Phase 4 loops | **`elvtd/phases/01–06*.md`** | Process & delegation fixes |
 | Brand/client-specific taste, allowed font exceptions (`Inter`, `Geist`, etc.), or one-project tweaks | **Active Project `DESIGN.md`** (`## Overrides`) | Never pollute global `elvtd` with single-project brand choices |
@@ -32,6 +32,8 @@ Every proposed edit to `elvtd/CRITIC_PROMPT.md` must pass all three checks:
 ## 4. Writing Strong Rules (Aligned with `writing-for-agents`)
 
 Prompt the **target visual structure** positively and observably. Negation-only rules ("don't use X") activate the forbidden habit in context without specifying what to build instead; pair any unavoidable hard ban with its exact positive replacement.
+
+- **Compactness bar:** keep every net prose addition `<= 25` words, fold new clauses into existing bullets (target zero net new bullets in `SKILL.md` and `CRITIC_PROMPT.md`), and always show exact `Current:` -> `Proposed:` diffs.
 
 | Weak (Avoid) | Why It Fails | Strong Rewrite (Example Pattern) |
 | --- | --- | --- |
